@@ -2,7 +2,7 @@
 
 [![Android build and integration tests](https://github.com/Fernan20881208/UABEA-Android/actions/workflows/android.yml/badge.svg)](https://github.com/Fernan20881208/UABEA-Android/actions/workflows/android.yml)
 
-Editor de assets Unity para Android escrito en C#, con el **código fuente real de AssetsTools.NET** y adaptaciones de las operaciones de UABEA. Versión **0.2.0 alpha**. Es un port del motor y de operaciones de edición con una interfaz Android nueva; todavía no tiene todas las funciones de UABEA de escritorio.
+Editor de assets Unity para Android escrito en C#, con el **código fuente real de AssetsTools.NET** y adaptaciones de las operaciones de UABEA. bersión **0.2.0 alpha**. Es un port del motor y de operaciones de edición con una interfaz Android nueva; todavía no tiene todas las funciones de UABEA de escritorio.
 
 Funciona en el teléfono sin Termux, Wine ni un PC. El runtime .NET, la base de tipos y los códecs administrados van dentro de la APK. El acceso habitual utiliza el selector de documentos Android (SAF), sin root ni permisos generales de almacenamiento.
 
