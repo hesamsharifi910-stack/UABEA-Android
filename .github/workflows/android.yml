@@ -39,6 +39,8 @@ jobs:
     needs: core
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -71,6 +73,17 @@ jobs:
           name: UABEA-Android-arm64-debug
           path: artifacts/apk
           if-no-files-found: error
+      - name: Publish APK to Releases
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" \
+            artifacts/apk/UABEA-Android-arm64-debug.apk \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "UABEA Android build ${{ github.run_number }}" \
+            --notes "Debug APK (arm64)"
       - name: Package sources without credentials or build caches
         run: |
           git archive --format=zip --prefix=UABEA-Android/ -o artifacts/UABEA-Android-source.zip HEAD
